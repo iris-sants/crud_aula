@@ -20,6 +20,22 @@
 
     // INICIAR A CODIFICAÇÃO A PARTIR DAQUI
 
+    //1º PASSO: capturar o id que vai ser excluido
+       $id = $_GET["id"];
+       
+       //2º PASSO: construir o comando SQL
+       $sql = $conexao->prepare("DELETE FROM tarefa WHERE id = ?");
+       $sql->bind_param("i", $id);
+        
+       //3º PASSO: executar o comando SQL
+       if($sql->execute())
+        {
+            echo "<h1>Tarefa removida!</h1>";
+        }
+        else
+        {
+            echo "<h1>Erro!</h1>";
+        }
     ?>
 
     <!-- --- 5. NAVEGAÇÃO --- -->
